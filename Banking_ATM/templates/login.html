@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Login | Banking ATM{% endblock %}
+{% block content %}
+<section class="auth-card">
+    <div class="eyebrow">CUSTOMER PORTAL</div>
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to access your banking dashboard.</p>
+    <form method="POST">
+        <label>Username</label>
+        <input name="username" autocomplete="username" required placeholder="Enter username">
+        <label>Password</label>
+        <input type="password" name="password" autocomplete="current-password" required placeholder="Enter password">
+        <button class="primary full" type="submit">Login securely</button>
+    </form>
+    <p class="switch">New customer? <a href="{{ url_for('register') }}">Create an account</a></p>
+    <div class="demo-box">
+        <strong>Demo login accounts</strong>
+        <p>Username: <code>customer1</code> to <code>customer10</code></p>
+        <p>Password for all: <code>Demo@123</code></p>
+    </div>
+</section>
+{% endblock %}

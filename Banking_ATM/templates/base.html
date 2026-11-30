@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Banking ATM Multi-User System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">Banking ATM Multi-User System</a>
+    <span class="tagline">Multithreaded Banking / ATM Application</span>
+    {% if session.get('user_id') %}
+      <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+    {% endif %}
+</header>
+<main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section class="alerts">
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer>Operating Systems Assignment · Python · Flask · SQLite · Threading</footer>
+</body>
+</html>

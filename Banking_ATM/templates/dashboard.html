@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Banking ATM{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div>
+    <div class="eyebrow">CUSTOMER DASHBOARD</div>
+    <h1>Hello, {{ user.full_name }}</h1>
+    <p class="muted">Manage your account and transactions.</p>
+  </div>
+  <div class="account-chip">Account · {{ user.account_number }}</div>
+</div>
+
+<section class="balance-card">
+  <div class="balance-label">AVAILABLE BALANCE</div>
+  <div class="balance">₹ {{ "%.2f"|format(user.balance) }}</div>
+  <div class="balance-note">Demo banking account · Account number {{ user.account_number }}</div>
+</section>
+
+<section class="grid three">
+  <div class="panel">
+    <h2>Deposit</h2>
+    <p class="muted">Add money to your account.</p>
+    <form action="{{ url_for('deposit') }}" method="POST">
+      <label>Amount (Rs.)</label>
+      <input type="number" name="amount" min="0.01" step="0.01" required placeholder="e.g. 500">
+      <button class="primary full">Deposit money</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Withdraw</h2>
+    <p class="muted">Withdraw money from your account.</p>
+    <form action="{{ url_for('withdraw') }}" method="POST">
+      <label>Amount (Rs.)</label>
+      <input type="number" name="amount" min="0.01" step="0.01" required placeholder="e.g. 200">
+      <button class="primary full">Withdraw money</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Fund transfer</h2>
+    <p class="muted">Send money to another customer.</p>
+    <form action="{{ url_for('transfer') }}" method="POST">
+      <label>Receiver account number</label>
+      <input name="receiver_account" required placeholder="e.g. 1000000002">
+      <label>Amount (Rs.)</label>
+      <input type="number" name="amount" min="0.01" step="0.01" required placeholder="e.g. 100">
+      <button class="primary full">Transfer money</button>
+    </form>
+  </div>
+</section>
+
+<section class="panel history-panel">
+  <div class="section-heading">
+    <div><h2>Recent transactions</h2><p class="muted">Your latest account activity.</p></div>
+  </div>
+  {% if history %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Amount</th><th>Details</th><th>Date / Time</th></tr></thead>
+      <tbody>
+      {% for item in history %}
+        <tr>
+          <td>{{ item.transaction_type }}</td>
+          <td>₹ {{ "%.2f"|format(item.amount) }}</td>
+          <td>{{ item.details }}</td>
+          <td>{{ item.created_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="muted">No transactions yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel concurrency-panel">
+  <h2>Operating-system demonstration</h2>
+  <p class="muted">Run ten worker threads. Each thread deposits Rs. 10 into your account. SQLite write transactions serialize updates so the final balance remains consistent.</p>
+  <form action="{{ url_for('concurrency_demo') }}" method="POST">
+    <button class="secondary">Run 10-thread concurrency test</button>
+  </form>
+</section>
+{% endblock %}
